@@ -1,0 +1,113 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum AiCategory {
+  BILLING
+  BUG_REPORT
+  FEATURE_REQUEST
+  REFUND_REQUEST
+  TECHNICAL_ISSUE
+  ACCOUNT_ISSUE
+  GENERAL
+}
+
+enum AiPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum AuditAction {
+  CREATED
+  UPDATED
+  DELETED
+  TAGGED
+  RETAGGED
+  JIRA_ISSUE_CREATED
+  JIRA_ISSUE_FAILED
+}
+
+enum ClassifiedBy {
+  AUTO
+  MANUAL
+}
+
+model Ticket {
+  id             String            @id @default(uuid())
+  title          String
+  description    String
+  customerName   String?
+  customerEmail  String
+  status         TicketStatus      @default(OPEN)
+  classifications AiClassification[]
+  jiraIssueKey   String?
+  jiraIssueUrl   String?
+  jiraCreatedAt  Int?
+
+  // Auditing fields
+  isActive  Boolean @default(true)
+  isDeleted Boolean @default(false)
+  createdAt Int     @default(dbgenerated("EXTRACT(EPOCH FROM NOW())::INT"))
+  updatedAt Int?
+  deletedAt Int?
+  createdBy String?
+  updatedBy String?
+  deletedBy String?
+}
+
+model AiClassification {
+  id              String       @id @default(uuid())
+  ticket          Ticket       @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  ticketId        String
+  category        AiCategory
+  priority        AiPriority
+  confidenceScore Float
+  reasoning       String
+  rawLlmResponse  String
+  isLatest        Boolean      @default(true)
+  classifiedBy    ClassifiedBy
+
+  // Auditing fields
+  isActive  Boolean @default(true)
+  isDeleted Boolean @default(false)
+  createdAt Int     @default(dbgenerated("EXTRACT(EPOCH FROM NOW())::INT"))
+  deletedAt Int?
+  createdBy String?
+  updatedBy String?
+  deletedBy String?
+
+  @@index([ticketId])
+  @@index([ticketId, isLatest])
+}
+
+model AuditLog {
+  id         String      @id @default(uuid())
+  entityType String
+  entityId   String
+  action     AuditAction
+  metadata   Json?
+
+  // Auditing fields
+  isActive  Boolean @default(true)
+  isDeleted Boolean @default(false)
+  createdAt Int     @default(dbgenerated("EXTRACT(EPOCH FROM NOW())::INT"))
+  updatedAt Int?
+  deletedAt Int?
+  createdBy String?
+  updatedBy String?
+  deletedBy String?
+}

@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400;1,14..32,500&display=swap');
+@import "tailwindcss";
+
+/* ── Design Tokens ──────────────────────────────────────────────────────────── */
+@theme {
+  /* ── Backgrounds ── */
+  --color-bg-page:    #0A0A0F;
+  --color-bg-panel:   #13131A;
+  --color-bg-hover:   #1C1C26;
+  --color-bg-input:   #0E0E16;
+
+  /* ── Borders ── */
+  --color-border-subtle: #2A2A38;
+  --color-border-hover:  #3A3A4A;
+
+  /* ── Text ── */
+  --color-text-primary:   #F5F5F7;
+  --color-text-secondary: #A1A1AA;
+  --color-text-disabled:  #6B6B76;
+
+  /* ── Accent: Electric Indigo ── */
+  --color-accent-indigo:       #6366F1;
+  --color-accent-indigo-hover: #818CF8;
+
+  /* ── Accent: Lime (AI-only, used for glows/highlights, not fills) ── */
+  --color-accent-lime: #C4F042;
+
+  /* ── Semantic Status colors ── */
+  --color-status-open:       #6366F1;
+  --color-status-inprogress: #FF9F43;
+  --color-status-resolved:   #4ADE80;
+  --color-status-closed:     #71717A;
+
+  /* ── Semantic Priority colors ── */
+  --color-priority-critical: #FF4D4D;
+  --color-priority-high:     #FF9F43;
+  --color-priority-medium:   #FFD43B;
+  --color-priority-low:      #71717A;
+
+  /* ── Font ── */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ── Radius ── */
+  --radius-sm:  0.375rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  0.75rem;
+  --radius-xl:  1rem;
+  --radius-2xl: 1.25rem;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-color: #2A2A38;
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #0A0A0F;
+  color: #F5F5F7;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #13131A;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A38;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3A4A;
+}
+
+/* ── Focus ring ─────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #6366F1;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Browser Autofill overrides (dark-mode) ─────────────────────────────────── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #0E0E16 inset !important;
+  -webkit-text-fill-color: #F5F5F7 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+
+/* ── Skeleton shimmer (dark-mode) ───────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #13131A 25%,
+    #1C1C26 50%,
+    #13131A 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* ── Transition utilities ───────────────────────────────────────────────────── */
+.transition-smooth {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Glassmorphic AI Classification Card ────────────────────────────────────── */
+.glass-ai-card {
+  background: rgba(19, 19, 26, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Gradient border via pseudo-element */
+.glass-ai-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.5) 0%,
+    rgba(99, 102, 241, 0.15) 40%,
+    rgba(196, 240, 66, 0.2) 70%,
+    rgba(196, 240, 66, 0.5) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Subtle glow pulse animation */
+@keyframes ai-card-pulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 30px rgba(0, 0, 0, 0.5),
+      0 0 20px rgba(99, 102, 241, 0.08),
+      0 0 6px  rgba(196, 240, 66, 0.04);
+  }
+  50% {
+    box-shadow:
+      0 4px 40px rgba(0, 0, 0, 0.6),
+      0 0 35px rgba(99, 102, 241, 0.22),
+      0 0 15px rgba(196, 240, 66, 0.12);
+  }
+}
+.animate-ai-card-pulse {
+  animation: ai-card-pulse 4s ease-in-out infinite;
+}
+
+/* ── Priority dot critical glow ─────────────────────────────────────────────── */
+.dot-critical-glow {
+  box-shadow: 0 0 7px 1px rgba(255, 77, 77, 0.65);
+}
